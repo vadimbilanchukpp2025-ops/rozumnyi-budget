@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Планувальник бюджету — Розумний бюджет</title>
+    <meta name="description" content="Додавайте доходи й витрати, дивіться підсумок місяця і діаграми за категоріями. Дані зберігаються у вашому браузері." />
+    <link rel="canonical" href="https://rozumnyi-budget.vercel.app/planner.html" />
+    <meta name="theme-color" content="#4338ca" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:site_name" content="Розумний бюджет" />
+    <meta property="og:title" content="Планувальник бюджету — Розумний бюджет" />
+    <meta property="og:description" content="Додавайте доходи й витрати, дивіться підсумок місяця і діаграми за категоріями. Дані зберігаються у вашому браузері." />
+    <meta property="og:url" content="https://rozumnyi-budget.vercel.app/planner.html" />
+    <meta property="og:image" content="https://rozumnyi-budget.vercel.app/assets/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Розумний бюджет — облік доходів і витрат" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <!-- Тема застосовується до першого відображення, щоб не було спалаху світлої теми (хеш скрипта дозволено в CSP) -->
+    <script>try{var t=localStorage.getItem('rb.theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/site.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js" defer></script>
+    <script src="js/budget.js" defer></script>
+  </head>
+  <body class="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-white focus:px-4 focus:py-3 focus:text-brand-700">Перейти до вмісту</a>
+    <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <a href="index.html" class="flex min-h-12 items-center gap-3 rounded-xl font-extrabold tracking-tight" aria-label="Розумний бюджет — головна">
+          <img src="assets/img/logo.svg" alt="" width="40" height="40" class="h-10 w-10" />
+          <span class="text-lg">Розумний <span class="text-brand-700 dark:text-brand-100">бюджет</span></span>
+        </a>
+        <nav class="hidden md:block" aria-label="Основна навігація">
+          <ul class="flex items-center gap-1">
+            <li><a class="nav-link" href="index.html">Головна</a></li>
+            <li><a class="nav-link" href="planner.html" aria-current="page">Планувальник</a></li>
+            <li><a class="nav-link" href="goals.html">Ціль</a></li>
+            <li><a class="nav-link" href="tips.html">Поради</a></li>
+            <li><a class="nav-link" href="contact.html">Контакти</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <button type="button" class="btn-ghost min-w-12 px-3" data-theme-toggle aria-pressed="false" aria-label="Темна тема">
+            <span aria-hidden="true" data-theme-icon>🌙</span>
+          </button>
+          <button type="button" class="btn-ghost min-w-12 px-3 md:hidden" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Відкрити меню">
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="hidden border-t border-slate-200 px-4 pb-4 md:hidden dark:border-slate-800" aria-label="Мобільна навігація">
+        <ul class="mt-2 grid gap-1">
+          <li><a class="nav-link w-full" href="index.html">Головна</a></li>
+          <li><a class="nav-link w-full" href="planner.html" aria-current="page">Планувальник</a></li>
+          <li><a class="nav-link w-full" href="goals.html">Ціль</a></li>
+          <li><a class="nav-link w-full" href="tips.html">Поради</a></li>
+          <li><a class="nav-link w-full" href="contact.html">Контакти</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main" class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Планувальник бюджету</h1>
+      <p class="mt-3 max-w-3xl text-slate-700 dark:text-slate-300">Додавайте доходи й витрати. Усе зберігається у вашому браузері; підсумки та діаграми оновлюються одразу.</p>
+      <p class="sr-only" role="status" aria-live="polite" data-budget-status></p>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+        <section class="card" aria-labelledby="add-title">
+          <h2 id="add-title" class="text-xl font-bold">Нова операція</h2>
+          <form class="mt-5 grid gap-4" data-budget-form novalidate>
+            <fieldset>
+              <legend class="label">Тип</legend>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-slate-300 px-4 dark:border-slate-600"><input type="radio" name="type" value="expense" checked class="h-5 w-5 accent-brand-700" /> Витрата</label>
+                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-slate-300 px-4 dark:border-slate-600"><input type="radio" name="type" value="income" class="h-5 w-5 accent-brand-700" /> Дохід</label>
+              </div>
+            </fieldset>
+            <div>
+              <label class="label" for="amount">Сума, ₴</label>
+              <input class="field" id="amount" name="amount" inputmode="decimal" autocomplete="off" placeholder="Напр. 250 або 99,50" aria-describedby="amount-error" required />
+              <p class="error-text" id="amount-error" data-error-for="amount" hidden></p>
+            </div>
+            <div>
+              <label class="label" for="category">Категорія</label>
+              <select class="field" id="category" name="category" aria-describedby="category-error" required></select>
+              <p class="error-text" id="category-error" data-error-for="category" hidden></p>
+            </div>
+            <div>
+              <label class="label" for="date">Дата</label>
+              <input class="field" id="date" name="date" type="date" aria-describedby="date-error" required />
+              <p class="error-text" id="date-error" data-error-for="date" hidden></p>
+            </div>
+            <div>
+              <label class="label" for="note">Коментар <span class="font-normal text-slate-600 dark:text-slate-400">(необов'язково, до 80 символів)</span></label>
+              <input class="field" id="note" name="note" maxlength="80" autocomplete="off" aria-describedby="note-error" />
+              <p class="error-text" id="note-error" data-error-for="note" hidden></p>
+            </div>
+            <button class="btn-primary" type="submit">Додати операцію</button>
+            <button class="btn-ghost" type="button" data-load-demo>Завантажити демо-дані</button>
+          </form>
+        </section>
+
+        <div class="grid min-w-0 grid-cols-1 gap-6">
+          <section class="card" aria-labelledby="summary-title">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <h2 id="summary-title" class="text-xl font-bold">Підсумок</h2>
+              <div>
+                <label class="label" for="month-filter">Період</label>
+                <select class="field w-56" id="month-filter" data-month-filter></select>
+              </div>
+            </div>
+            <dl class="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
+              <div class="rounded-xl bg-emerald-50 p-4 dark:bg-emerald-950"><dt class="text-sm font-semibold text-emerald-800 dark:text-emerald-200">Доходи</dt><dd class="mt-1 text-xl font-extrabold" data-total="income">0 ₴</dd></div>
+              <div class="rounded-xl bg-rose-50 p-4 dark:bg-rose-950"><dt class="text-sm font-semibold text-rose-800 dark:text-rose-200">Витрати</dt><dd class="mt-1 text-xl font-extrabold" data-total="expense">0 ₴</dd></div>
+              <div class="rounded-xl bg-brand-50 p-4 dark:bg-slate-900"><dt class="text-sm font-semibold text-brand-800 dark:text-brand-100">Баланс</dt><dd class="mt-1 text-xl font-extrabold" data-total="balance">0 ₴</dd></div>
+              <div class="rounded-xl bg-slate-100 p-4 dark:bg-slate-900"><dt class="text-sm font-semibold text-slate-700 dark:text-slate-300">Заощаджено</dt><dd class="mt-1 text-xl font-extrabold" data-total="rate">—</dd></div>
+            </dl>
+          </section>
+
+          <section class="card" id="charts" aria-labelledby="charts-title">
+            <h2 id="charts-title" class="text-xl font-bold">Діаграми</h2>
+            <div class="mt-5 grid grid-cols-1 gap-6 xl:grid-cols-2">
+              <figure class="min-w-0">
+                <figcaption class="mb-3 font-semibold">Витрати за категоріями</figcaption>
+                <div class="relative h-72"><canvas data-chart="categories" role="img" aria-label="Кругова діаграма витрат за категоріями; дані дубльовано в таблиці операцій"></canvas></div>
+                <p class="mt-3 text-slate-600 dark:text-slate-300" data-chart-empty="categories" hidden>Ще немає витрат за цей період.</p>
+              </figure>
+              <figure class="min-w-0">
+                <figcaption class="mb-3 font-semibold">Доходи і витрати за 6 місяців</figcaption>
+                <div class="relative h-72"><canvas data-chart="months" role="img" aria-label="Стовпчикова діаграма доходів і витрат за останні шість місяців"></canvas></div>
+              </figure>
+            </div>
+            <div class="chart-fallback mt-4 rounded-xl bg-amber-50 p-4 text-amber-900 dark:bg-amber-950 dark:text-amber-100" data-chart-fallback hidden>
+              Бібліотека діаграм не завантажилася (немає зв'язку з CDN). Підсумки й таблиця нижче працюють як зазвичай.
+              <ul class="mt-2 list-disc pl-5" data-fallback-list></ul>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="list-title">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 id="list-title" class="text-xl font-bold">Операції</h2>
+              <div class="flex gap-2">
+                <button class="btn-ghost" type="button" data-clear-all>Очистити все</button>
+                <button class="btn bg-rose-700 text-white hover:bg-rose-800" type="button" data-clear-confirm hidden>Так, видалити всі</button>
+              </div>
+            </div>
+            <div class="relative mt-4 overflow-x-auto">
+              <table class="w-full min-w-[34rem] text-left text-sm">
+                <caption class="sr-only">Список операцій за обраний період</caption>
+                <thead class="border-b border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300">
+                  <tr><th scope="col" class="py-2 pr-3">Дата</th><th scope="col" class="py-2 pr-3">Категорія</th><th scope="col" class="py-2 pr-3">Коментар</th><th scope="col" class="py-2 pr-3 text-right">Сума</th><th scope="col" class="py-2"><span class="sr-only">Дії</span></th></tr>
+                </thead>
+                <tbody data-transactions></tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-slate-600 dark:text-slate-300" data-empty-list>Операцій ще немає. Додайте першу або завантажте демо-дані.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="mt-16 border-t border-slate-200 bg-white py-10 text-sm dark:border-slate-800 dark:bg-slate-900">
+      <div class="mx-auto grid max-w-6xl gap-6 px-4 sm:px-6 md:grid-cols-3">
+        <div>
+          <p class="font-extrabold">Розумний бюджет</p>
+          <p class="mt-2 text-slate-600 dark:text-slate-300">Навчальний проєкт (самостійна робота, НУ «Львівська політехніка», 2026). Не є фінансовою консультацією.</p>
+        </div>
+        <nav aria-label="Навігація в підвалі">
+          <p class="font-extrabold">Розділи</p>
+          <ul class="mt-2 grid grid-cols-2 gap-1">
+            <li><a class="inline-flex min-h-12 items-center text-slate-700 underline-offset-4 hover:underline dark:text-slate-200" href="planner.html">Планувальник</a></li>
+            <li><a class="inline-flex min-h-12 items-center text-slate-700 underline-offset-4 hover:underline dark:text-slate-200" href="goals.html">Калькулятор цілі</a></li>
+            <li><a class="inline-flex min-h-12 items-center text-slate-700 underline-offset-4 hover:underline dark:text-slate-200" href="tips.html">Поради</a></li>
+            <li><a class="inline-flex min-h-12 items-center text-slate-700 underline-offset-4 hover:underline dark:text-slate-200" href="contact.html">Контакти</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="font-extrabold">Ваші дані</p>
+          <p class="mt-2 text-slate-600 dark:text-slate-300">Записи зберігаються лише у вашому браузері (localStorage) і нікуди не надсилаються.</p>
+          <p class="mt-2 text-slate-600 dark:text-slate-300">© <span data-year>2026</span> Біланчук В. В., ПП-24</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "rozumnyi-budget",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Розумний бюджет — навчальний MVP планувальника особистого бюджету (самостійна робота)",
+  "scripts": {
+    "build:css": "tailwindcss -i src/input.css -o css/styles.css --config src/tailwind.config.cjs --minify",
+    "watch:css": "tailwindcss -i src/input.css -o css/styles.css --config src/tailwind.config.cjs --watch",
+    "start": "npx serve .",
+    "check": "node scripts/check-site.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

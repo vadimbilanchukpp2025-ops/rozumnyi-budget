@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Розумний бюджет — облік доходів і витрат для студентів</title>
+    <meta name="description" content="Безкоштовний планувальник бюджету: облік доходів і витрат, діаграми за категоріями та калькулятор фінансової цілі." />
+    <link rel="canonical" href="https://rozumnyi-budget.vercel.app/" />
+    <meta name="theme-color" content="#4338ca" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:site_name" content="Розумний бюджет" />
+    <meta property="og:title" content="Розумний бюджет — облік доходів і витрат для студентів" />
+    <meta property="og:description" content="Безкоштовний планувальник бюджету: облік доходів і витрат, діаграми за категоріями та калькулятор фінансової цілі." />
+    <meta property="og:url" content="https://rozumnyi-budget.vercel.app/" />
+    <meta property="og:image" content="https://rozumnyi-budget.vercel.app/assets/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Розумний бюджет — облік доходів і витрат" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <!-- Тема застосовується до першого відображення, щоб не було спалаху світлої теми (хеш скрипта дозволено в CSP) -->
+    <script>try{var t=localStorage.getItem('rb.theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/site.js" defer></script>
+
+  </head>
+  <body class="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-white focus:px-4 focus:py-3 focus:text-brand-700">Перейти до вмісту</a>
+    <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <a href="index.html" class="flex min-h-12 items-center gap-3 rounded-xl font-extrabold tracking-tight" aria-label="Розумний бюджет — головна">
+          <img src="assets/img/logo.svg" alt="" width="40" height="40" class="h-10 w-10" />
+          <span class="text-lg">Розумний <span class="text-brand-700 dark:text-brand-100">бюджет</span></span>
+        </a>
+        <nav class="hidden md:block" aria-label="Основна навігація">
+          <ul class="flex items-center gap-1">
+            <li><a class="nav-link" href="index.html" aria-current="page">Головна</a></li>
+            <li><a class="nav-link" href="planner.html">Планувальник</a></li>
+            <li><a class="nav-link" href="goals.html">Ціль</a></li>
+            <li><a class="nav-link" href="tips.html">Поради</a></li>
+            <li><a class="nav-link" href="contact.html">Контакти</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <button type="button" class="btn-ghost min-w-12 px-3" data-theme-toggle aria-pressed="false" aria-label="Темна тема">
+            <span aria-hidden="true" data-theme-icon>🌙</span>
+          </button>
+          <button type="button" class="btn-ghost min-w-12 px-3 md:hidden" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Відкрити меню">
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="hidden border-t border-slate-200 px-4 pb-4 md:hidden dark:border-slate-800" aria-label="Мобільна навігація">
+        <ul class="mt-2 grid gap-1">
+          <li><a class="nav-link w-full" href="index.html" aria-current="page">Головна</a></li>
+          <li><a class="nav-link w-full" href="planner.html">Планувальник</a></li>
+          <li><a class="nav-link w-full" href="goals.html">Ціль</a></li>
+          <li><a class="nav-link w-full" href="tips.html">Поради</a></li>
+          <li><a class="nav-link w-full" href="contact.html">Контакти</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:py-20" aria-labelledby="hero-title">
+        <div>
+          <p class="inline-flex rounded-full bg-brand-50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-brand-700 dark:bg-slate-800 dark:text-brand-100">Особисті фінанси для студентів</p>
+          <h1 id="hero-title" class="mt-5 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Бачте, куди йдуть гроші — і скільки лишається на мрії</h1>
+          <p class="mt-5 max-w-xl text-lg leading-8 text-slate-700 dark:text-slate-300">Записуйте доходи й витрати за хвилину, дивіться діаграми за категоріями і рахуйте, коли досягнете своєї фінансової цілі.</p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a class="btn-primary" href="planner.html">Почати облік</a>
+            <a class="btn-ghost" href="goals.html">Розрахувати ціль</a>
+          </div>
+          <p class="mt-6 text-sm text-slate-600 dark:text-slate-300">Без реєстрації. Дані лишаються у вашому браузері.</p>
+        </div>
+        <img src="assets/img/hero.svg" width="560" height="420" alt="Ілюстрація: гаманець, монети і стовпчикова діаграма, що зростає" class="mx-auto w-full max-w-lg" fetchpriority="high" />
+      </section>
+
+      <section class="border-y border-slate-200 bg-white py-16 dark:border-slate-800 dark:bg-slate-900" aria-labelledby="features-title">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <h2 id="features-title" class="text-3xl font-extrabold tracking-tight">Що вміє сервіс</h2>
+          <ul class="mt-8 grid gap-5 md:grid-cols-3">
+            <li class="card">
+              <h3 class="text-xl font-bold">Облік доходів і витрат</h3>
+              <p class="mt-3 text-slate-700 dark:text-slate-300">Сума, категорія, дата і коментар. Підсумок місяця і відсоток заощаджень рахуються автоматично.</p>
+              <a class="mt-4 inline-flex min-h-12 items-center font-semibold text-brand-700 underline underline-offset-4 dark:text-brand-100" href="planner.html">До планувальника</a>
+            </li>
+            <li class="card">
+              <h3 class="text-xl font-bold">Діаграми за категоріями</h3>
+              <p class="mt-3 text-slate-700 dark:text-slate-300">Кругова діаграма витрат і порівняння доходів та витрат за пів року — одразу видно, що «з'їдає» бюджет.</p>
+              <a class="mt-4 inline-flex min-h-12 items-center font-semibold text-brand-700 underline underline-offset-4 dark:text-brand-100" href="planner.html#charts">Подивитися діаграми</a>
+            </li>
+            <li class="card">
+              <h3 class="text-xl font-bold">Калькулятор цілі</h3>
+              <p class="mt-3 text-slate-700 dark:text-slate-300">Скільки місяців відкладати до цілі з урахуванням відсотків — і скільки треба щомісяця, щоб встигнути до дати.</p>
+              <a class="mt-4 inline-flex min-h-12 items-center font-semibold text-brand-700 underline underline-offset-4 dark:text-brand-100" href="goals.html">До калькулятора</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="how-title">
+        <h2 id="how-title" class="text-3xl font-extrabold tracking-tight">Три кроки</h2>
+        <ol class="mt-8 grid gap-5 md:grid-cols-3">
+          <li class="card"><p class="text-sm font-bold text-brand-700 dark:text-brand-100">Крок 1</p><h3 class="mt-1 text-lg font-bold">Запишіть операції</h3><p class="mt-2 text-slate-700 dark:text-slate-300">Додайте доходи й витрати або завантажте демо-дані, щоб подивитися, як це працює.</p></li>
+          <li class="card"><p class="text-sm font-bold text-brand-700 dark:text-brand-100">Крок 2</p><h3 class="mt-1 text-lg font-bold">Подивіться на структуру</h3><p class="mt-2 text-slate-700 dark:text-slate-300">Діаграми покажуть найбільші категорії витрат і баланс кожного місяця.</p></li>
+          <li class="card"><p class="text-sm font-bold text-brand-700 dark:text-brand-100">Крок 3</p><h3 class="mt-1 text-lg font-bold">Поставте ціль</h3><p class="mt-2 text-slate-700 dark:text-slate-300">Калькулятор порахує строк і щомісячний внесок. Поради підкажуть, з чого почати.</p></li>
+        </ol>
+        <div class="mt-10 rounded-2xl bg-brand-700 p-8 text-white">
+          <h2 class="text-2xl font-extrabold">Не знаєте, з чого почати?</h2>
+          <p class="mt-2 max-w-2xl text-brand-50">Збірка коротких порад: правило 50/30/20, фінансова подушка, облік дрібних витрат.</p>
+          <a class="btn mt-5 bg-white text-brand-800 hover:bg-brand-50" href="tips.html">Читати поради</a>
+        </div>
+      </section>
+    </main>
+    <footer class="mt-16 border-t border-slate-200 bg-white py-10 text-sm dark:border-slate-800 dark:bg-slate-900">
+      <div class="mx-auto grid max-w-6xl gap-6 px-4 sm:px-6 md:grid-cols-3">
+        <div>
+          <p class="font-extrabold">Розумний бюджет</p>
+          <p class="mt-2 text-slate-600 dark:text-slate-300">Навчальний проєкт (самостійна робота, НУ «Львівська політехніка», 2026). Не є фінансовою консультацією.</p>
+        </div>
+        <nav aria-label="Навігація в підвалі">
+          <p class="font-extrabold">Розділи</p>
+          <ul class="mt-2 grid grid-cols-2 gap-1">
+            <li><a class="inline-flex min-h-12 items-center text-slate-700 underline-offset-4 hover:underline dark:text-slate-200" href="planner.html">Планувальник</a></li>
+            <li><a class="inline-flex min-h-12 items-center text-slate-700 underline-offset-4 hover:underline dark:text-slate-200" href="goals.html">Калькулятор цілі</a></li>
+            <li><a class="inline-flex min-h-12 items-center text-slate-700 underline-offset-4 hover:underline dark:text-slate-200" href="tips.html">Поради</a></li>
+            <li><a class="inline-flex min-h-12 items-center text-slate-700 underline-offset-4 hover:underline dark:text-slate-200" href="contact.html">Контакти</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="font-extrabold">Ваші дані</p>
+          <p class="mt-2 text-slate-600 dark:text-slate-300">Записи зберігаються лише у вашому браузері (localStorage) і нікуди не надсилаються.</p>
+          <p class="mt-2 text-slate-600 dark:text-slate-300">© <span data-year>2026</span> Біланчук В. В., ПП-24</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

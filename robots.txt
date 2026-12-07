@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rozumnyi-budget.vercel.app/sitemap.xml
