@@ -56,11 +56,16 @@ npx serve .          # або Live Server у VS Code
 
 ## Розгортання
 
-1. Створити репозиторій на GitHub і проєкт на Vercel (Import Git Repository).
-2. Додати секрети репозиторію: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
-3. Кожен `git push` у `main` запускає GitHub Actions: перевірка (`node --check`, `scripts/check-site.mjs`) → розгортання на Vercel.
+Сайт: **https://rozumnyi-budget.vercel.app/**
 
-Якщо проєкт на Vercel матиме іншу адресу, ніж `rozumnyi-budget.vercel.app`, замініть її в `canonical`/`og:*` сторінок, `robots.txt` і `sitemap.xml`.
+1. Проєкт на Vercel створено **без Git-інтеграції** — продакшн оновлює лише конвеєр GitHub Actions, тож кожен коміт
+   розгортається рівно один раз і лише після успішних перевірок.
+2. Секрети репозиторію (Settings → Secrets and variables → Actions): `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
+   Їх треба додати **до** першого push із workflow, інакше перший запуск впаде на `vercel pull` без токена.
+3. Кожен `git push` у `main` запускає `.github/workflows/deploy.yml`: job **check** (`node --check` для всіх JS,
+   `scripts/check-site.mjs`) → job **deploy** (`vercel pull` → `vercel deploy --prod`).
+
+Перевірка HTML: W3C Nu Validator — 0 помилок на всіх 5 сторінках.
 
 ## Безпека й дані
 
