@@ -1,26 +1,26 @@
 <!doctype html>
 <html lang="uk">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Планувальник бюджету — Розумний бюджет</title>
-    <meta name="description" content="Додавайте доходи й витрати, дивіться підсумок місяця і діаграми за категоріями. Дані зберігаються у вашому браузері." />
-    <link rel="canonical" href="https://rozumnyi-budget.vercel.app/planner.html" />
-    <meta name="theme-color" content="#4338ca" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="uk_UA" />
-    <meta property="og:site_name" content="Розумний бюджет" />
-    <meta property="og:title" content="Планувальник бюджету — Розумний бюджет" />
-    <meta property="og:description" content="Додавайте доходи й витрати, дивіться підсумок місяця і діаграми за категоріями. Дані зберігаються у вашому браузері." />
-    <meta property="og:url" content="https://rozumnyi-budget.vercel.app/planner.html" />
-    <meta property="og:image" content="https://rozumnyi-budget.vercel.app/assets/img/og-image.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Розумний бюджет — облік доходів і витрат" />
-    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <meta name="description" content="Додавайте доходи й витрати, дивіться підсумок місяця і діаграми за категоріями. Дані зберігаються у вашому браузері.">
+    <link rel="canonical" href="https://rozumnyi-budget.vercel.app/planner.html">
+    <meta name="theme-color" content="#4338ca">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="uk_UA">
+    <meta property="og:site_name" content="Розумний бюджет">
+    <meta property="og:title" content="Планувальник бюджету — Розумний бюджет">
+    <meta property="og:description" content="Додавайте доходи й витрати, дивіться підсумок місяця і діаграми за категоріями. Дані зберігаються у вашому браузері.">
+    <meta property="og:url" content="https://rozumnyi-budget.vercel.app/planner.html">
+    <meta property="og:image" content="https://rozumnyi-budget.vercel.app/assets/img/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Розумний бюджет — облік доходів і витрат">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <!-- Тема застосовується до першого відображення, щоб не було спалаху світлої теми (хеш скрипта дозволено в CSP) -->
     <script>try{var t=localStorage.getItem('rb.theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/styles.css">
     <script src="js/site.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js" defer></script>
     <script src="js/budget.js" defer></script>
@@ -30,7 +30,7 @@
     <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
       <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <a href="index.html" class="flex min-h-12 items-center gap-3 rounded-xl font-extrabold tracking-tight" aria-label="Розумний бюджет — головна">
-          <img src="assets/img/logo.svg" alt="" width="40" height="40" class="h-10 w-10" />
+          <img src="assets/img/logo.svg" alt="" width="40" height="40" class="h-10 w-10">
           <span class="text-lg">Розумний <span class="text-brand-700 dark:text-brand-100">бюджет</span></span>
         </a>
         <nav class="hidden md:block" aria-label="Основна навігація">
@@ -73,28 +73,28 @@
             <fieldset>
               <legend class="label">Тип</legend>
               <div class="grid grid-cols-2 gap-2">
-                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-slate-300 px-4 dark:border-slate-600"><input type="radio" name="type" value="expense" checked class="h-5 w-5 accent-brand-700" /> Витрата</label>
-                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-slate-300 px-4 dark:border-slate-600"><input type="radio" name="type" value="income" class="h-5 w-5 accent-brand-700" /> Дохід</label>
+                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-slate-300 px-4 dark:border-slate-600"><input type="radio" name="type" value="expense" checked class="h-5 w-5 accent-brand-700"> Витрата</label>
+                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-slate-300 px-4 dark:border-slate-600"><input type="radio" name="type" value="income" class="h-5 w-5 accent-brand-700"> Дохід</label>
               </div>
             </fieldset>
             <div>
               <label class="label" for="amount">Сума, ₴</label>
-              <input class="field" id="amount" name="amount" inputmode="decimal" autocomplete="off" placeholder="Напр. 250 або 99,50" aria-describedby="amount-error" required />
+              <input class="field" id="amount" name="amount" inputmode="decimal" autocomplete="off" placeholder="Напр. 250 або 99,50" aria-describedby="amount-error" required>
               <p class="error-text" id="amount-error" data-error-for="amount" hidden></p>
             </div>
             <div>
               <label class="label" for="category">Категорія</label>
-              <select class="field" id="category" name="category" aria-describedby="category-error" required></select>
+              <select class="field" id="category" name="category" aria-describedby="category-error" required><option value="">Завантаження категорій…</option></select>
               <p class="error-text" id="category-error" data-error-for="category" hidden></p>
             </div>
             <div>
               <label class="label" for="date">Дата</label>
-              <input class="field" id="date" name="date" type="date" aria-describedby="date-error" required />
+              <input class="field" id="date" name="date" type="date" aria-describedby="date-error" required>
               <p class="error-text" id="date-error" data-error-for="date" hidden></p>
             </div>
             <div>
               <label class="label" for="note">Коментар <span class="font-normal text-slate-600 dark:text-slate-400">(необов'язково, до 80 символів)</span></label>
-              <input class="field" id="note" name="note" maxlength="80" autocomplete="off" aria-describedby="note-error" />
+              <input class="field" id="note" name="note" maxlength="80" autocomplete="off" aria-describedby="note-error">
               <p class="error-text" id="note-error" data-error-for="note" hidden></p>
             </div>
             <button class="btn-primary" type="submit">Додати операцію</button>
