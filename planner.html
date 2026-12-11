@@ -141,8 +141,9 @@
           <section class="card" aria-labelledby="list-title">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <h2 id="list-title" class="text-xl font-bold">Операції</h2>
-              <div class="flex gap-2">
-                <button class="btn-ghost" type="button" data-clear-all>Очистити все</button>
+              <div class="flex flex-wrap gap-2">
+                <button class="btn-ghost min-w-40 disabled:cursor-not-allowed disabled:opacity-50" type="button" data-copy aria-describedby="copy-hint">Копіювати</button>
+                <button class="btn-ghost disabled:cursor-not-allowed disabled:opacity-50" type="button" data-clear-all>Очистити все</button>
                 <button class="btn bg-rose-700 text-white hover:bg-rose-800" type="button" data-clear-confirm hidden>Так, видалити всі</button>
               </div>
             </div>
@@ -155,6 +156,7 @@
                 <tbody data-transactions></tbody>
               </table>
             </div>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300" id="copy-hint">«Копіювати» кладе підсумок і операції обраного періоду в буфер обміну — вставте в Excel, Google Таблиці або повідомлення (Ctrl+V).</p>
             <p class="mt-4 text-slate-600 dark:text-slate-300" data-empty-list>Операцій ще немає. Додайте першу або завантажте демо-дані.</p>
           </section>
         </div>

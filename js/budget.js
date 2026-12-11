@@ -13,6 +13,9 @@ class BudgetPlanner {
     income: ["Зарплата", "Стипендія", "Підробіток", "Подарунки", "Інше"],
     expense: ["Житло", "Продукти", "Транспорт", "Зв'язок та інтернет", "Навчання", "Здоров'я", "Розваги", "Одяг", "Інше"],
   };
+  static COPY_RESET_MS = 2000;
+  // Таблиця може виконати текст, що починається з цих символів, як формулу (CSV/formula injection).
+  static FORMULA_START_RE = /^[=+\-@]/;
   static COLORS = ["#4338ca", "#0f766e", "#b45309", "#be123c", "#7c3aed", "#0369a1", "#4d7c0f", "#a21caf", "#475569"];
 
   constructor(root = document) {
@@ -25,6 +28,9 @@ class BudgetPlanner {
     this.status = root.querySelector("[data-budget-status]");
     this.clearButton = root.querySelector("[data-clear-all]");
     this.confirmButton = root.querySelector("[data-clear-confirm]");
+    this.copyButton = root.querySelector("[data-copy]");
+    this.copyLabel = this.copyButton?.textContent ?? "";
+    this.copyTimer = 0;
     this.chartFallback = root.querySelector("[data-chart-fallback]");
     this.categories = BudgetPlanner.FALLBACK_CATEGORIES;
     this.demo = [];
@@ -188,6 +194,7 @@ class BudgetPlanner {
     });
     this.clearButton.addEventListener("click", () => this.toggleClearConfirm());
     this.confirmButton.addEventListener("click", () => this.clearAll());
+    this.copyButton?.addEventListener("click", () => this.copyVisible());
     document.addEventListener("rb:themechange", () => this.renderCharts(this.visibleItems()));
   }
 
@@ -275,6 +282,88 @@ class BudgetPlanner {
     this.render();
     this.announce(`Видалено всі операції (${count}).`);
     this.clearButton.focus();
+  }
+
+  // ---------- копіювання в буфер обміну ----------
+
+  // Табуляція між колонками: при вставці в Excel / Google Таблиці кожне значення потрапляє у свою клітинку.
+  cleanCell(text) {
+    const flat = String(text).replace(/[\t\r\n]+/g, " ").trim();
+    return BudgetPlanner.FORMULA_START_RE.test(flat) ? `'${flat}` : flat;
+  }
+
+  plainAmount(kop) {
+    return (kop / 100).toFixed(2).replace(".", ",");
+  }
+
+  buildCopyText(list) {
+    const { income, expense, balance, rate } = this.totals(list);
+    const period = this.selectedMonth === "all" ? "Увесь час" : this.monthLabel(this.selectedMonth);
+    const lines = [
+      `Розумний бюджет — ${period}`,
+      `Доходи\t${this.plainAmount(income)}`,
+      `Витрати\t${this.plainAmount(expense)}`,
+      `Баланс\t${this.plainAmount(balance)}`,
+      `Заощаджено\t${rate === null ? "—" : `${rate} %`}`,
+      "",
+      ["Дата", "Тип", "Категорія", "Коментар", "Сума, ₴"].join("\t"),
+    ];
+    for (const t of list) {
+      const signed = t.type === "income" ? t.amountKop : -t.amountKop;
+      const cells = [this.formatDate(t.date), t.type === "income" ? "Дохід" : "Витрата", this.cleanCell(t.category), this.cleanCell(t.note), this.plainAmount(signed)];
+      lines.push(cells.join("\t"));
+    }
+    return lines.join("\n");
+  }
+
+  async copyVisible() {
+    const list = this.visibleItems();
+    if (!list.length) return;
+    const text = this.buildCopyText(list);
+    let copied = false;
+    if (navigator.clipboard?.writeText && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch {
+        copied = false; // браузер відмовив (немає дозволу або фокусу) — пробуємо запасний спосіб нижче
+      }
+    }
+    if (!copied) copied = this.copyWithSelection(text);
+    this.showCopyResult(copied, list.length);
+  }
+
+  // Запасний спосіб для HTTP-сторінок і старих браузерів: тимчасове поле + execCommand("copy").
+  copyWithSelection(text) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.setAttribute("aria-hidden", "true");
+    area.style.position = "fixed";
+    area.style.top = "-1000px";
+    area.style.opacity = "0";
+    document.body.append(area);
+    area.select();
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch {
+      copied = false;
+    }
+    area.remove();
+    this.copyButton.focus();
+    return copied;
+  }
+
+  showCopyResult(copied, count) {
+    clearTimeout(this.copyTimer);
+    this.copyButton.textContent = copied ? "Скопійовано ✓" : "Не вдалося";
+    this.announce(copied
+      ? `Скопійовано операцій: ${count}. Вставте в таблицю або повідомлення.`
+      : "Не вдалося скопіювати: браузер заборонив доступ до буфера обміну. Виділіть таблицю вручну й натисніть Ctrl+C.");
+    this.copyTimer = setTimeout(() => {
+      this.copyButton.textContent = this.copyLabel;
+    }, BudgetPlanner.COPY_RESET_MS);
   }
 
   // ---------- розрахунки ----------
@@ -395,6 +484,7 @@ class BudgetPlanner {
     this.tbody.replaceChildren(...rows);
     this.emptyList.hidden = rows.length > 0;
     this.clearButton.disabled = this.items.length === 0;
+    if (this.copyButton) this.copyButton.disabled = list.length === 0;
   }
 
   chartTheme() {
